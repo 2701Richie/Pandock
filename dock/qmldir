@@ -1,0 +1,3 @@
+module PondDock.Dock
+singleton State 1.0 State.qml
+Window 1.0 Window.qml

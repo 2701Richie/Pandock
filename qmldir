@@ -1,0 +1,7 @@
+module PondDock
+singleton NiriMsg 1.0 NiriMsg.qml
+singleton Theme 1.0 Theme.qml
+singleton PanelStyle 1.0 PanelStyle.qml
+singleton Displays 1.0 Displays.qml
+Shadow 1.0 Shadow.qml
+ScrollWheel 1.0 ScrollWheel.qml

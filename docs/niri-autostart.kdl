@@ -1,0 +1,2 @@
+// Optional: start Pond Dock automatically with Niri.
+spawn-at-startup "qs" "-c" "pond-dock"
