@@ -56,7 +56,14 @@ fi
 mkdir -p "$APP_DIR"
 cp -a "$SOURCE_ROOT/." "$APP_DIR/"
 
-if [[ -e "$DEST" && ! -L "$DEST" ]]; then
+if [[ -L "$DEST" ]]; then
+  EXISTING_TARGET="$(readlink -f "$DEST" || true)"
+  if [[ "$EXISTING_TARGET" != "$APP_DIR" ]]; then
+    BACKUP="$DEST.backup-$(date +%Y%m%d-%H%M%S)"
+    mv "$DEST" "$BACKUP"
+    echo "Existing Quickshell config link backed up to: $BACKUP"
+  fi
+elif [[ -e "$DEST" ]]; then
   BACKUP="$DEST.backup-$(date +%Y%m%d-%H%M%S)"
   mv "$DEST" "$BACKUP"
   echo "Existing Quickshell config backed up to: $BACKUP"
