@@ -9,7 +9,7 @@ Pond Dock is standalone: it does not require the rest of Pond Shell. It provides
 If you already use Niri and have Quickshell installed, open a terminal and paste:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/2701Richie/Pandock/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/2701Richie/Pandock/7c339bad0ff0c41bfe552031a8e58356aa343023/install.sh | bash
 ```
 
 The installer downloads Pond Dock into `~/.local/share/pond-dock`, creates its Quickshell config link and adds **Pond Dock** to your application launcher. Existing files are backed up before replacement. Your personal settings and Niri configuration are not overwritten.
