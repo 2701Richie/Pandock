@@ -1,3 +1,32 @@
+# Quickshell / Qt generated files
 *.qmlc
 *.jsc
+*.qsb
+*.qmltypes
 .DS_Store
+Thumbs.db
+
+# Local and personal configuration (never publish user settings)
+.config/
+config/
+**/dock.json
+**/theme.json
+**/*.user.json
+**/*.local.json
+**/*.private.json
+**/*.secret.json
+.env
+.env.*
+!.env.example
+
+# Local runtime data, logs, caches, backups and editor files
+*.log
+*.cache
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+.cache/
+.cache-*/
+backups/
