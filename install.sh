@@ -31,7 +31,8 @@ fi
 # When piped directly from GitHub, download the project archive. When run
 # from a checkout, use that checkout as the source.
 SOURCE_ROOT=""
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
+SCRIPT_SOURCE="${BASH_SOURCE[0]:-}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "$SCRIPT_SOURCE")" 2>/dev/null && pwd || true)"
 if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/shell.qml" ]]; then
   SOURCE_ROOT="$SCRIPT_DIR"
 else
