@@ -2,7 +2,37 @@
 
 A configurable desktop dock built with [Quickshell](https://quickshell.org/) for Linux desktops running the **Niri** compositor.
 
-Pond Dock is standalone: it does not require the rest of Pond Shell. It provides pinned and running applications, workspace-aware visibility, multi-monitor support, auto-hide, magnification, a right-click menu, and a separate settings window.
+Pond Dock is standalone: it does not require the rest of Pond Shell. It provides pinned and running applications, Niri event-stream tracking, workspace-aware visibility, per-monitor dock instances, auto-hide, hover effects, app groups, a right-click app menu, and a separate searchable settings window.
+
+## Features
+
+- **Application dock:** pinned apps, running-only apps, app matching, focus indicators, and multiple-window counts; reorder pins by dragging them in settings or using the move controls.
+- **Window actions:** click to focus/cycle windows; scroll over an app to cycle its windows; right-click to pin/unpin, close its windows, or open settings.
+- **App organization:** create named app groups from pinned apps, open them as compact popups, rename them, and remove them. Removing a group restores its apps to the pinned list.
+- **Niri integration:** live window/workspace events, workspace filtering, fullscreen hiding, and separate dock instances on connected outputs.
+- **Auto-hide:** configurable reveal and hide delays, edge reveal, and menu-aware visibility.
+- **Appearance:** adjustable icon size, spacing, opacity, corner radius, theme/solid background, lift/zoom/glow hover effects, labels, window-count badges, and reduced/off animation modes.
+- **Settings:** searchable categories, a live preview, local appearance presets, JSON appearance import/export, and restore-defaults control.
+- **IPC:** open settings with `dock-settings open`; control visibility with `dock-control show`, `dock-control hide`, or `dock-control toggle`; inspect state with `dock-control status`.
+
+## Niri-specific limitations
+
+Some ideas from docks built for other compositors cannot be implemented reliably with the current Niri window data exposed to this dock:
+
+- **Overlap-aware auto-hide:** the Niri window event data available here does not provide a reliable output-space rectangle for every window, so Pond Dock uses edge auto-hide and fullscreen hiding rather than guessing whether a window overlaps the dock.
+- **Minimized-window tiles / minimize-on-click:** Niri does not expose a general minimize action in the interface used by this project.
+- **Live window thumbnails:** the current dock does not have a reliable per-window preview stream to display.
+- **Notification badges and removable-drive tiles:** these need additional notification and device-monitoring integrations; they are not represented as implemented features.
+
+These are intentionally not simulated with inaccurate state. They can be revisited if the Niri/Quickshell APIs or a robust integration become available.
+
+## Roadmap coverage
+
+- **Phase 1 — Dock behavior:** implemented edge auto-hide with adjustable delays, fullscreen hiding, focus/running indicators, window counts, and wheel-based window cycling. Reliable overlap detection and minimized-window tiles remain blocked by the current Niri interface.
+- **Phase 2 — Organization:** implemented named app groups with a popup grid, group editing, app context actions, and drag-to-reorder pins in settings. These are app groups, not filesystem folder browsers.
+- **Phase 3 — Settings:** implemented searchable categories, a live preview, local presets, JSON appearance import/export, and reset-to-defaults.
+- **Phase 4 — Appearance:** implemented lift/zoom/glow hover effects, labels, opacity, corner radius, background styles, and reduced/off motion. Liquid-glass blur and animated gradients are not included.
+- **Phase 5 — Integrations:** implemented per-output dock instances, primary/all-monitor visibility, workspace filtering, and IPC controls. Multi-monitor behavior still needs testing on a multi-display setup; notification badges, task-progress badges, and removable-drive tiles remain future integrations.
 
 ## Quick install
 
@@ -39,6 +69,15 @@ Open settings directly:
 qs -c pond-dock ipc call dock-settings open
 ```
 
+Available IPC controls:
+
+```sh
+qs -c pond-dock ipc call dock-control show
+qs -c pond-dock ipc call dock-control hide
+qs -c pond-dock ipc call dock-control toggle
+qs -c pond-dock ipc call dock-control status
+```
+
 ## Configuration and privacy
 
 Pond Dock keeps personal settings on the user's own computer, outside the Git repository:
@@ -61,7 +100,3 @@ This removes Pond Dock's installed files, Quickshell config link, and launcher w
 ```bash
 bash ~/.local/share/pond-dock/uninstall.sh --purge
 ```
-
-## Current scope
-
-The first standalone release targets Niri. Support for other compositors would require a separate window-tracking and activation backend.
