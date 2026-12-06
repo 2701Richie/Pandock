@@ -39,11 +39,14 @@ Open settings directly:
 qs -c pond-dock ipc call dock-settings open
 ```
 
-## Configuration
+## Configuration and privacy
 
-Settings are stored separately from Pond Shell at:
+Pond Dock keeps personal settings on the user's own computer, outside the Git repository:
 
-`~/.config/pond-dock/dock.json`
+- `$XDG_CONFIG_HOME/pond-dock/dock.json` (normally `~/.config/pond-dock/dock.json`)
+- `$XDG_CONFIG_HOME/pond-dock/theme.json` (normally `~/.config/pond-dock/theme.json`)
+
+These files contain personal dock preferences and are not part of the project source, installer, or GitHub repository. The repository's `.gitignore` also excludes these settings files, local configuration, environment files, logs, caches, and backups as an additional safeguard. Do not commit personal settings or secrets.
 
 The installer does not modify Niri configuration. Start Pond Dock in your Niri session using your preferred autostart method. An example is provided in `docs/niri-autostart.kdl`. Do not run the standalone dock alongside another dock instance unless you intend to see both.
 
